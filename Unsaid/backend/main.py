@@ -14,7 +14,7 @@ from .engine import (analyze, verify_quotes, apply_reply, edit_field, summary, l
                      acceptance_tests, questions, EXAMPLE, stamp)
 
 ROOT=Path(__file__).resolve().parent.parent
-DB=Path(os.getenv("UNSAID_DB",str(ROOT/"data"/"unsaid.sqlite3")))
+DB=Path(os.getenv("UNSAID_DB") or ("/tmp/unsaid.sqlite3" if os.getenv("VERCEL") else str(ROOT/"data"/"unsaid.sqlite3")))
 DB.parent.mkdir(parents=True,exist_ok=True)
 app=FastAPI(title="Unsaid",version="1.0.0",description="Evidence-first project brief review.")
 origins=[o.strip() for o in os.getenv("UNSAID_CORS_ORIGINS","").split(",") if o.strip()]
